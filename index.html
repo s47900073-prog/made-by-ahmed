@@ -233,9 +233,15 @@ p{line-height:1.8;color:#e8c7d7}
 @media(max-width:390px){.screen{padding:14px 10px 40px}.card{padding:14px 12px 16px}}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .made-by{margin-top:28px;font:10px Arial,sans-serif;letter-spacing:1.3px;color:#c9a0b4;opacity:.65;text-align:center}
+.music-control{position:fixed;z-index:30;top:14px;right:14px;border:1px solid #ff9ac877;background:#1a0b19cc;color:#ffd9e8;border-radius:25px;padding:10px 13px;font:10px Arial;backdrop-filter:blur(10px);cursor:pointer;letter-spacing:1px}
+.music-control[hidden]{display:none}
+body.previewing .music-control{right:auto;left:14px}
+.hint.warn{color:#ff9ac8;opacity:.95}
 </style>
 </head>
 <body>
+
+<audio id="song" preload="none"></audio>
 
 <div id="exp">
 <section class="page active" id="intro">
@@ -401,6 +407,7 @@ p{line-height:1.8;color:#e8c7d7}
  </div>
 </div>
 
+<button class="music-control" id="musicButton" onclick="toggleMusic()" hidden>♫ MUSIC: OFF</button>
 <div id="toast" style="position:fixed;z-index:60;left:50%;bottom:80px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#2c1029ee;border:1px solid #ff9ac8;border-radius:22px;padding:11px 17px;color:#ffe5ef;font-size:13px;transition:.3s;max-width:90vw;text-align:center"></div>
 <noscript>
  <div style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#100811;color:#ffe4ef;font-family:Georgia,serif;line-height:1.8">
@@ -411,8 +418,9 @@ p{line-height:1.8;color:#e8c7d7}
 var DEF={"ie": "A LITTLE WORLD MADE FOR YOU", "it1": "For Someone", "it2": "Very Special", "is": "I made a little world just for you, {name}.\nEvery detail has a piece of love in it. ❤️", "ib": "OPEN YOUR SURPRISE ♥", "in": "MADE WITH LOVE · JUST FOR {NAME}", "lt": "Preparing Your Surprise...", "ls": "Gathering a little happiness...\nAdding a touch of magic...\nPreparing a message from the heart...\nAlmost ready...\nYour surprise is waiting!", "kt": "Unlock My Heart", "ks": "A little secret is waiting for you, {name} ❤️", "kn": "A HEART FULL OF LOVE ♥", "ke": "Not quite! Try again, {name} ❤️", "ko": "Access Granted ❤️", "me": "A MESSAGE FROM MY HEART", "mt": "A Special Message For You, {name} ❤️", "mb": "Some people make life more beautiful just by being in it, and you are one of those people.\n\nI hope your smile never fades, your heart is always filled with happiness, and every dream you have finds its way to reality.\n\nYou deserve all the love, kindness, and beautiful moments in this world. Never forget how special you are to me, {name}.\n\nThis little surprise is just a reminder that someone is always wishing you endless happiness.\n\nI just wanted to remind you how special you are to me. Sending you all my love. ❤️🔥", "ms": "With All My Love ♥", "mn": "OPEN ANOTHER SURPRISE", "xe": "SEALED WITH LOVE", "xt": "A Little Letter 💌", "xi": "There's something I wanted you to read...", "xb": "Dear {name},\n\nIf I could give you one thing in life, it would be the ability to see yourself through my eyes. Then you would know how truly wonderful and special you are.\n\nI hope life is gentle with your heart. I hope your days are full of reasons to smile, and that every dream you keep quietly inside finds its way to you.\n\nThank you for being you. This little page is only a small reminder that you deserve beautiful things, today and always.\n\nWith all my love,\nSomeone who wishes you happiness ❤️", "xn": "NEXT: OUR LITTLE GALLERY", "ge": "LITTLE MOMENTS, BIG FEELINGS", "gt": "A Gallery For {name} 📸", "gi": "Add your favorite photos from your device. They stay on this page and aren't uploaded anywhere.", "gl": "♡ Add a memory\n♡ Add a smile\n♡ A special moment\n♡ Another favorite", "gn": "NEXT: 100 LITTLE REASONS", "re": "A HUNDRED LITTLE REMINDERS", "rt": "Reasons You're Special ✨", "ri": "Tap the button and let a new little compliment find you.", "rn": "REVEAL ANOTHER ♥", "rf": "NEXT: A ROSE", "ns": "Your smile can make an ordinary day feel beautiful.\nYou have a way of making little moments matter.\nYou deserve kindness in every chapter of life.\nYour happiness is worth celebrating.\nYou make the world feel a little warmer.\nYour laugh is a lovely sound.\nYou are one of a kind, {name}.\nYou deserve every beautiful thing coming your way.\nYour heart deserves peace and tenderness.\nYou make simple things feel special.\nYour dreams deserve to come true.\nYou bring a little magic into ordinary days.\nYou are more wonderful than you realize.\nYour presence can brighten a room.\nYou deserve to feel appreciated every day.\nYou have your own beautiful kind of sparkle.\nYou are worth every thoughtful gesture.\nThe world is better with your smile in it.\nYou deserve love that feels safe and gentle.\nYou make today a little sweeter.\nYour strength deserves admiration.\nYou have so many reasons to be proud of yourself.\nYou deserve mornings filled with hope.\nYour kindness matters more than you know.\nYou are a beautiful reason to smile.\nYou deserve to be listened to and understood.\nYour little victories deserve big celebrations.\nYou have a light that is uniquely yours.\nYou deserve a thousand happy surprises.\nYou make memories feel precious.\nYour hopes matter.\nYou deserve patience on difficult days.\nYou are worthy of endless respect.\nYou deserve to be someone's favorite hello.\nYour happiness is important.\nYou have a lovely way of being yourself.\nYou deserve a future full of possibilities.\nYour smile is a gift to the world.\nYou are allowed to shine without holding back.\nYou deserve beautiful adventures.\nYou make the little things worth noticing.\nYou deserve to feel special without needing a reason.\nYour dreams are worth chasing.\nYou have a beautiful story still unfolding.\nYou deserve calm after every storm.\nYou are enough exactly as you are.\nYou deserve people who celebrate your growth.\nYou bring warmth just by being you.\nYou deserve countless reasons to laugh.\nYour heart deserves all the good things.\nYou are a lovely part of this world.\nYou deserve encouragement at every step.\nYour individuality is something to treasure.\nYou deserve gentle words and honest care.\nYou make the word special feel real.\nYou deserve to be proud of who you are.\nYour future can hold wonderful surprises.\nYou deserve moments that take your breath away.\nYou are more than enough.\nYou deserve happiness that lasts.\nYour courage matters.\nYou deserve to feel seen.\nYou have a beautiful place in this world.\nYou deserve love without conditions.\nYour smile deserves to stay bright.\nYou make ordinary days memorable.\nYou deserve a thousand peaceful moments.\nYour goals are worth believing in.\nYou are a lovely person to celebrate.\nYou deserve good news and happy beginnings.\nYour heart should never doubt its worth.\nYou deserve to be treated with care.\nYou have so much beauty beyond appearances.\nYou deserve a life filled with meaning.\nYou are a reason to believe in little joys.\nYou deserve every chance to grow.\nYour feelings matter.\nYou deserve support when days are hard.\nYou have a special kind of magic.\nYou deserve to laugh until your cheeks hurt.\nYour presence is a gift.\nYou deserve beautiful surprises just because.\nYou are allowed to take up space and shine.\nYou deserve dreams bigger than your fears.\nYou make the world a softer place.\nYou deserve a love that respects your heart.\nYour effort never goes unnoticed.\nYou deserve days that feel like sunshine.\nYou are precious in your own way.\nYou deserve to be celebrated.\nYour smile is worth a thousand compliments.\nYou deserve a future as lovely as your hopes.\nYou are someone worth making a little surprise for.\nYou deserve to feel loved, today and always.\nNever forget how special you are, {name}. ❤️\nYou deserve to be someone's reason to smile today.\nYou have a heart worth protecting.\nYou make love feel simple and real.\nYou deserve every good thing you wish for others.\nThe best parts of life feel better with you around.", "fe": "JUST FOR YOU", "ft": "A Little World For {name} ❤️", "fi": "Every butterfly carries a little love to your name.", "fl": "A thousand butterflies, a thousand little hearts, and one very special name. ❤️", "fr": "More butterflies, more hearts, and endless love for you, {name}. ❤️", "fa": "SEND MORE LOVE ♥", "fb": "BACK TO MY MESSAGE", "sm": "This butterfly has a secret: you are someone's favorite person. ❤️\nIf this butterfly could talk, it would tell you how special you are. 🦋\nA tiny message just for you: never stop smiling, {name}. 💗\nYou make ordinary moments feel magical. ✨\nSomeone is wishing you happiness with every heartbeat. ❤️\nYou are the reason behind this little world of magic. 🦋\nA little butterfly flew all this way just to say: you are loved. 💕", "n1": "♡ Message", "n2": "✉ Letter", "n3": "▧ Gallery", "n4": "✧ Reasons", "n5": "♡ {name}"};
 var FIELDS=[{"k": "ie", "l": ["Small line above the title", "السطر الصغير فوق العنوان"], "t": "t"}, {"k": "it1", "l": ["Title, first line", "العنوان، السطر الأول"], "t": "t"}, {"k": "it2", "l": ["Title, highlighted line", "العنوان، السطر المميز"], "t": "t"}, {"k": "is", "l": ["Paragraph under the title", "النص اللي تحت العنوان"], "t": "a"}, {"k": "ib", "l": ["Button", "الزرار"], "t": "t"}, {"k": "in", "l": ["Small line at the bottom", "السطر الصغير تحت"], "t": "t"}, {"k": "lt", "l": ["Title", "العنوان"], "t": "t"}, {"k": "ls", "l": ["Loading lines, one per line", "سطور التحميل، كل سطر لوحده"], "t": "a"}, {"k": "kt", "l": ["Title", "العنوان"], "t": "t"}, {"k": "ks", "l": ["Line under the title", "السطر تحت العنوان"], "t": "a"}, {"k": "kn", "l": ["Small line at the bottom", "السطر الصغير تحت"], "t": "t"}, {"k": "ke", "l": ["Wrong code message", "رسالة الرقم الغلط"], "t": "t"}, {"k": "ko", "l": ["Unlocked message", "رسالة الفتح"], "t": "t"}, {"k": "me", "l": ["Small line above", "السطر الصغير فوق"], "t": "t"}, {"k": "mt", "l": ["Title", "العنوان"], "t": "t"}, {"k": "mb", "l": ["The message", "الرسالة"], "t": "a"}, {"k": "ms", "l": ["Signature line", "سطر التوقيع"], "t": "t"}, {"k": "mn", "l": ["Button", "الزرار"], "t": "t"}, {"k": "xe", "l": ["Small line above", "السطر الصغير فوق"], "t": "t"}, {"k": "xt", "l": ["Title", "العنوان"], "t": "t"}, {"k": "xi", "l": ["Line above the envelope", "السطر فوق الظرف"], "t": "a"}, {"k": "xb", "l": ["The letter", "الجواب"], "t": "a"}, {"k": "xn", "l": ["Button", "الزرار"], "t": "t"}, {"k": "ge", "l": ["Small line above", "السطر الصغير فوق"], "t": "t"}, {"k": "gt", "l": ["Title", "العنوان"], "t": "t"}, {"k": "gi", "l": ["Line under the title", "السطر تحت العنوان"], "t": "a"}, {"k": "gl", "l": ["The four photo slots, one per line", "خانات الصور الأربعة، كل سطر لوحده"], "t": "a"}, {"k": "gn", "l": ["Button", "الزرار"], "t": "t"}, {"k": "re", "l": ["Small line above", "السطر الصغير فوق"], "t": "t"}, {"k": "rt", "l": ["Title", "العنوان"], "t": "t"}, {"k": "ri", "l": ["Line under the title", "السطر تحت العنوان"], "t": "a"}, {"k": "rn", "l": ["Button, another reason", "الزرار، سبب تاني"], "t": "t"}, {"k": "rf", "l": ["Button, next page", "الزرار، الصفحة الجاية"], "t": "t"}, {"k": "ns", "l": ["The 100 reasons, one per line", "الـ١٠٠ سبب، كل سطر سبب"], "t": "b"}, {"k": "fe", "l": ["Small line above", "السطر الصغير فوق"], "t": "t"}, {"k": "ft", "l": ["Title", "العنوان"], "t": "t"}, {"k": "fi", "l": ["Line under the title", "السطر تحت العنوان"], "t": "a"}, {"k": "fl", "l": ["Line under the name", "السطر تحت الاسم"], "t": "a"}, {"k": "fr", "l": ["Line after “send more love”", "السطر بعد «ابعت حب أكتر»"], "t": "a"}, {"k": "fa", "l": ["Button, more love", "الزرار، حب أكتر"], "t": "t"}, {"k": "fb", "l": ["Button, back to the message", "الزرار، ارجع للرسالة"], "t": "t"}, {"k": "sm", "l": ["Butterfly secrets, one per line", "رسايل الفراشة، كل سطر رسالة"], "t": "a"}];
 var GROUPS=[{"id": "intro", "n": ["Intro page", "صفحة البداية"], "k": ["ie", "it1", "it2", "is", "ib", "in"]}, {"id": "load", "n": ["Loading page", "صفحة التحميل"], "k": ["lt", "ls"]}, {"id": "lock", "n": ["Secret code page", "صفحة الرقم السري"], "k": ["kt", "ks", "kn", "ke", "ko"]}, {"id": "msg", "n": ["Message", "الرسالة"], "k": ["me", "mt", "mb", "ms", "mn"]}, {"id": "letter", "n": ["Letter", "الجواب"], "k": ["xe", "xt", "xi", "xb", "xn"]}, {"id": "gal", "n": ["Gallery", "الصور"], "k": ["ge", "gt", "gi", "gl", "gn"]}, {"id": "rea", "n": ["Reasons", "الأسباب"], "k": ["re", "rt", "ri", "rn", "rf", "ns"]}, {"id": "fin", "n": ["Last page", "آخر صفحة"], "k": ["fe", "ft", "fi", "fl", "fr", "fa", "fb", "sm"]}];
-var UI={"en": {"edTitle": "Make your own little world", "edSub": "Fill this in, press the button, and you get a private link to send. Every word you type travels inside the link itself. Nothing is uploaded anywhere.", "edNames": "The two names", "fName": "Their name", "fNameHint": "This name appears on every page, exactly as you type it.", "fAuthor": "Your name", "fAuthorHint": "Signs the message and the letter. Leave it empty if you prefer.", "fPass": "Secret code", "fPassHint": "Digits only, they type it to unlock. Empty means no lock at all.", "edCreate": "CREATE MY LINK ♥", "edTiny": "The link is built on this device. Nothing is uploaded or stored on a server.", "edDemo": "SEE THE ORIGINAL", "edReset": "RESET TO ORIGINAL TEXT", "tokenHint": "Tip: {name} and {from} put the names wherever you type them.", "resBadge": "LINK READY", "resTitle": "Your little world is ready ❤️", "resSub": "Send this link. Whoever opens it sees your version, with no editor.", "resLink": "Your link", "resCopy": "COPY LINK", "resWa": "SHARE ON WHATSAPP", "resMsgLabel": "Message to send with it", "resMsgHint": "Change it however you like, then tap WhatsApp. The link is added for you.", "resPreview": "PREVIEW IT", "resBack": "BACK TO EDITING", "resTiny": "The link looks long because all your words live inside it. Keep it whole when you share.", "copied": "Link copied ❤️", "copyFail": "Couldn't copy. Long-press the link to copy it.", "badLink": "That link was damaged, so this is the original version.", "ownBtn": "✧ make your own", "waDefault": "I made a little world for you 💗", "emptyName": "Type their name first 🌸", "toastReset": "Back to the original words."}, "ar": {"edTitle": "اعمل عالمك الصغير", "edSub": "املا الخانات، اضغط الزرار، وهتطلعلك لينك خاص تبعته. كل كلمة بتكتبها بتسافر جوه اللينك نفسه، ومفيش حاجة بتترفع على أي سيرفر.", "edNames": "الاسمين", "fName": "اسم الشخص اللي بتحبه", "fNameHint": "الاسم ده بيظهر في كل الصفحات زي ما بتكتبه بالظبط.", "fAuthor": "اسمك إنت", "fAuthorHint": "بيتكتب تحت الرسالة والجواب. سيبه فاضي لو مش عايز.", "fPass": "الرقم السري", "fPassHint": "أرقام بس، وهو اللي هيكتبه علشان يفتح. سيبه فاضي لو مش عايز قفل خالص.", "edCreate": "اعمل اللينك بتاعي ♥", "edTiny": "اللينك بيتبني على جهازك، مفيش حاجة بتترفع ولا بتتحفظ على سيرفر.", "edDemo": "شوف النسخة الأصلية", "edReset": "رجّع النص الأصلي", "tokenHint": "لو عايز الاسم في أي مكان، اكتب {name} أو {from} وهما هيتحولوا للاسم.", "resBadge": "اللينك جاهز", "resTitle": "عالمك الصغير جاهز ❤️", "resSub": "ابعت اللينك ده. أي حد يفتحه هيشوف نسختك، من غير أي محرر.", "resLink": "اللينك بتاعك", "resCopy": "انسخ اللينك", "resWa": "شارك على واتساب", "resMsgLabel": "الرسالة اللي هتبعتها معاه", "resMsgHint": "عدّلها زي ما تحب، وبعدين اضغط واتساب. اللينك بيتضاف لوحده.", "resPreview": "شوفها الأول", "resBack": "ارجع للتعديل", "resTiny": "اللينك طويل شكله لأن كل كلامك جواه. خليه زي ما هو لما تبعته.", "copied": "اللينك اتنسخ ❤️", "copyFail": "مش عارف أنسخ. اضغط مطول على اللينك وانسخه.", "badLink": "اللينك فيه مشكلة، فعرضنا النسخة الأصلية.", "ownBtn": "✧ اعمل نسختك", "waDefault": "عملتلك حاجة صغيرة مخصوص 💗", "emptyName": "اكتب اسمه الأول 🌸", "toastReset": "رجّعنا النص الأصلي."}};
+var UI={"en": {"edTitle": "Make your own little world", "edSub": "Fill this in, press the button, and you get a private link to send. Every word you type travels inside the link itself. Nothing is uploaded anywhere.", "edNames": "The two names", "fName": "Their name", "fNameHint": "This name appears on every page, exactly as you type it.", "fAuthor": "Your name", "fAuthorHint": "Signs the message and the letter. Leave it empty if you prefer.", "fPass": "Secret code", "fPassHint": "Digits only, they type it to unlock. Empty means no lock at all.", "fSong": "Song link (optional)", "fSongHint": "A direct audio link (mp3, m4a, ogg). Empty means no music and no button.", "songBad": "That does not look like an audio link, so the default song is used.", "songFail": "Music could not start. Check your internet connection.", "edCreate": "CREATE MY LINK ♥", "edTiny": "The link is built on this device. Nothing is uploaded or stored on a server.", "edDemo": "SEE THE ORIGINAL", "edReset": "RESET TO ORIGINAL TEXT", "tokenHint": "Tip: {name} and {from} put the names wherever you type them.", "resBadge": "LINK READY", "resTitle": "Your little world is ready ❤️", "resSub": "Send this link. Whoever opens it sees your version, with no editor.", "resLink": "Your link", "resCopy": "COPY LINK", "resWa": "SHARE ON WHATSAPP", "resMsgLabel": "Message to send with it", "resMsgHint": "Change it however you like, then tap WhatsApp. The link is added for you.", "resPreview": "PREVIEW IT", "resBack": "BACK TO EDITING", "resTiny": "The link looks long because all your words live inside it. Keep it whole when you share.", "copied": "Link copied ❤️", "copyFail": "Couldn't copy. Long-press the link to copy it.", "badLink": "That link was damaged, so this is the original version.", "ownBtn": "✧ make your own", "waDefault": "I made a little world for you 💗", "emptyName": "Type their name first 🌸", "toastReset": "Back to the original words."}, "ar": {"edTitle": "اعمل عالمك الصغير", "edSub": "املا الخانات، اضغط الزرار، وهتطلعلك لينك خاص تبعته. كل كلمة بتكتبها بتسافر جوه اللينك نفسه، ومفيش حاجة بتترفع على أي سيرفر.", "edNames": "الاسمين", "fName": "اسم الشخص اللي بتحبه", "fNameHint": "الاسم ده بيظهر في كل الصفحات زي ما بتكتبه بالظبط.", "fAuthor": "اسمك إنت", "fAuthorHint": "بيتكتب تحت الرسالة والجواب. سيبه فاضي لو مش عايز.", "fPass": "الرقم السري", "fPassHint": "أرقام بس، وهو اللي هيكتبه علشان يفتح. سيبه فاضي لو مش عايز قفل خالص.", "fSong": "لينك الأغنية (اختياري)", "fSongHint": "لينك صوت مباشر (mp3 أو m4a أو ogg). سيبه فاضي لو مش عايز موسيقى ولا زرار.", "songBad": "ده مش شكل لينك صوت، فهنستخدم الأغنية الافتراضية.", "songFail": "الموسيقى مش راضية تشتغل. اتأكد من الإنترنت.", "edCreate": "اعمل اللينك بتاعي ♥", "edTiny": "اللينك بيتبني على جهازك، مفيش حاجة بتترفع ولا بتتحفظ على سيرفر.", "edDemo": "شوف النسخة الأصلية", "edReset": "رجّع النص الأصلي", "tokenHint": "لو عايز الاسم في أي مكان، اكتب {name} أو {from} وهما هيتحولوا للاسم.", "resBadge": "اللينك جاهز", "resTitle": "عالمك الصغير جاهز ❤️", "resSub": "ابعت اللينك ده. أي حد يفتحه هيشوف نسختك، من غير أي محرر.", "resLink": "اللينك بتاعك", "resCopy": "انسخ اللينك", "resWa": "شارك على واتساب", "resMsgLabel": "الرسالة اللي هتبعتها معاه", "resMsgHint": "عدّلها زي ما تحب، وبعدين اضغط واتساب. اللينك بيتضاف لوحده.", "resPreview": "شوفها الأول", "resBack": "ارجع للتعديل", "resTiny": "اللينك طويل شكله لأن كل كلامك جواه. خليه زي ما هو لما تبعته.", "copied": "اللينك اتنسخ ❤️", "copyFail": "مش عارف أنسخ. اضغط مطول على اللينك وانسخه.", "badLink": "اللينك فيه مشكلة، فعرضنا النسخة الأصلية.", "ownBtn": "✧ اعمل نسختك", "waDefault": "عملتلك حاجة صغيرة مخصوص 💗", "emptyName": "اكتب اسمه الأول 🌸", "toastReset": "رجّعنا النص الأصلي."}};
 var DEF_NAME="Roka", DEF_PASS="13112006";
+var DEFAULT_SONG="https://amrdiab.net/wp-content/uploads/2019/03/tamally-maak.mp3";
 /* ================= LINK CODEC =================
    payload: plain JSON object -> UTF-8 bytes -> optional LZW -> base64url
    fragment:  #1r.<b64>  (raw)   or   #1z.<b64>  (LZW compressed)
@@ -627,6 +635,7 @@ function showPage(id){
  var el=$(id);if(el)el.classList.add("active");
  var showNav=PROTECTED.indexOf(id)>=0;
  $("navbar").hidden=!showNav;
+ var mb=$("musicButton");if(mb)mb.hidden=!(showNav&&!!SONG);
  [].forEach.call(document.querySelectorAll(".navbar button"),function(b){
   b.classList.toggle("active",b.getAttribute("data-page")===id);
  });
@@ -1063,8 +1072,56 @@ function stopRoqaExperience(){
 var FORM={},formBuilt=false,prevBack=null,prevReturn="result",currentLink="";
 var DRAFT="roka_draft_v1";
 
+/* ---------- song ---------- */
+var SONG=DEFAULT_SONG;
+function songRaw(u){return (u||"").replace(/^\s+|\s+$/g,"");}
+function songOk(u){
+ var t=songRaw(u);
+ if(!t)return true;
+ if(t.length>2000)return false;
+ if(!/^https?:\/\/[^\s\/]+\.[^\s]+$/i.test(t))return false;
+ var p=t.split("#")[0].split("?")[0].toLowerCase();
+ var m=p.match(/\.([a-z0-9]{2,5})$/);
+ if(m&&["mp3","m4a","ogg","oga","wav","aac","opus"].indexOf(m[1])<0)return false;
+ return true;
+}
+function normSong(u){var t=songRaw(u);return songOk(t)?t:DEFAULT_SONG;}
+function applySong(){
+ var a=$("song");if(!a)return;
+ if(SONG){
+  if(a.getAttribute("src")!==SONG){a.setAttribute("src",SONG);try{a.load();}catch(e){}}
+ }else{
+  try{a.pause();}catch(e){}
+  a.removeAttribute("src");try{a.load();}catch(e){}
+ }
+ setMusicLabel(false);
+}
+function setMusicLabel(on){
+ var b=$("musicButton");
+ if(b)b.textContent=on?"♫ MUSIC: ON":"♫ PLAY / REPLAY MUSIC";
+}
+function toggleMusic(){
+ var a=$("song");
+ if(!a||!SONG)return;
+ if(!a.paused){a.pause();setMusicLabel(false);return;}
+ if(a.ended){try{a.currentTime=0;}catch(e){}}
+ var r=null;
+ try{r=a.play();}catch(e){r=null;}
+ if(r&&r.then){
+  r.then(function(){setMusicLabel(true);}).catch(function(){setMusicLabel(false);toast(UI[lang].songFail);});
+ }else{
+  setMusicLabel(!!r);
+ }
+}
+
 function showScreen(n){
- if(n){$("navbar").hidden=true;}
+ if(n){
+  $("navbar").hidden=true;
+  var mb=$("musicButton");if(mb)mb.hidden=true;
+  try{$("song").pause();}catch(e){}
+  setMusicLabel(false);
+  document.body.classList.remove("previewing");
+ }
  $("editor").classList.toggle("on",n==="editor");
  $("result").classList.toggle("on",n==="result");
  $("exp").style.display=n?"none":"block";
@@ -1127,6 +1184,24 @@ function buildForm(){
  FORM.pass.setAttribute("inputmode","numeric");
  FORM.pass.setAttribute("maxlength","12");
 
+ var songWarn=document.createElement("div");
+ songWarn.className="hint warn";
+ songWarn.hidden=true;
+ songWarn.textContent=u.songBad;
+ var songField=makeField(u.fSong,u.fSongHint,"t",SONG,function(v){
+  SONG=v;
+  songWarn.hidden=true;
+ },"song");
+ FORM.song.setAttribute("inputmode","url");
+ FORM.song.setAttribute("spellcheck","false");
+ songField.appendChild(songWarn);
+ FORM.song.addEventListener("blur",function(){
+  var raw=songRaw(FORM.song.value);
+  if(songOk(raw)){SONG=raw;FORM.song.value=raw;songWarn.hidden=true;}
+  else{SONG=DEFAULT_SONG;FORM.song.value=DEFAULT_SONG;songWarn.hidden=false;}
+ });
+ names.appendChild(songField);
+
  var holder=$("groups");
  GROUPS.forEach(function(g){
   var det=document.createElement("details");
@@ -1161,12 +1236,14 @@ function fillForm(){
  if(FORM.name)FORM.name.value=NAME;
  if(FORM.author)FORM.author.value=AUTHOR;
  if(FORM.pass)FORM.pass.value=PASS;
+ if(FORM.song)FORM.song.value=SONG;
  FIELDS.forEach(function(f){if(FORM[f.k])FORM[f.k].value=CONTENT[f.k]||"";});
 }
 function syncFromForm(){
  if(FORM.name)NAME=FORM.name.value.replace(/^\s+|\s+$/g,"");
  if(FORM.author)AUTHOR=FORM.author.value.replace(/^\s+|\s+$/g,"");
  if(FORM.pass)PASS=FORM.pass.value.replace(/[^0-9]/g,"");
+ if(FORM.song)SONG=normSong(FORM.song.value);
  FIELDS.forEach(function(f){if(FORM[f.k])CONTENT[f.k]=FORM[f.k].value;});
 }
 function showEditor(){
@@ -1179,11 +1256,12 @@ function showEditor(){
 /* ---------- payload <-> state ---------- */
 function applyPayload(o){
  CONTENT=clone(DEF);
- NAME=DEF_NAME;AUTHOR="";PASS=DEF_PASS;
+ NAME=DEF_NAME;AUTHOR="";PASS=DEF_PASS;SONG=DEFAULT_SONG;
  if(!o||typeof o!=="object")return;
  if(typeof o.n==="string")NAME=(o.n.replace(/^\s+|\s+$/g,"")||DEF_NAME).slice(0,40);
  if(typeof o.a==="string")AUTHOR=o.a.replace(/^\s+|\s+$/g,"").slice(0,40);
  if(typeof o.p==="string")PASS=o.p.replace(/[^0-9]/g,"").slice(0,12);
+ if(typeof o.s==="string")SONG=normSong(o.s);
  var c=o.c;
  if(!c||typeof c!=="object"||Object.prototype.toString.call(c)==="[object Array]")return;
  FIELDS.forEach(function(f){
@@ -1197,6 +1275,7 @@ function buildPayload(){
  if(NAME)o.n=NAME;
  if(AUTHOR)o.a=AUTHOR;
  if(PASS!==DEF_PASS)o.p=PASS;
+ if(SONG!==DEFAULT_SONG)o.s=SONG;
  for(i=0;i<FIELDS.length;i++){
   k=FIELDS[i].k;
   if(CONTENT[k]!==DEF[k])out[k]=CONTENT[k];
@@ -1207,7 +1286,7 @@ function buildPayload(){
 
 /* ---------- draft ---------- */
 function saveDraft(){
- try{localStorage.setItem(DRAFT,JSON.stringify({n:NAME,a:AUTHOR,p:PASS,c:CONTENT}));}catch(e){}
+ try{localStorage.setItem(DRAFT,JSON.stringify({n:NAME,a:AUTHOR,p:PASS,s:SONG,c:CONTENT}));}catch(e){}
 }
 function loadDraft(){
  try{
@@ -1219,6 +1298,7 @@ function loadDraft(){
 /* ---------- experience ---------- */
 function showExperience(){
  stopRoqaExperience();
+ applySong();
  started=false;typingStarted=false;loadingStarted=false;
  unlocked=!PASS;entered="";reasonIndex=0;
  showScreen(null);
@@ -1290,6 +1370,7 @@ function showBackTo(where){
   prevBack.className="back-btn";
   prevBack.addEventListener("click",function(){
    prevBack.hidden=true;
+   document.body.classList.remove("previewing");
    previewMode=false;
    if(prevReturn==="result")showScreen("result");
    else showEditor();
@@ -1299,6 +1380,7 @@ function showBackTo(where){
  prevReturn=where;
  prevBack.textContent=UI[lang].resBack;
  prevBack.hidden=false;
+ document.body.classList.add("previewing");
 }
 function previewNow(){
  applyPayload(decodePayload(lastFrag));
@@ -1311,6 +1393,7 @@ function goOwn(){
  hasPayload=false;
  previewMode=false;
  if(prevBack)prevBack.hidden=true;
+ document.body.classList.remove("previewing");
  var u=location.href.split("#")[0];
  applyPayload(null);
  loadDraft();
@@ -1392,6 +1475,8 @@ function bindEvents(){
  $("waBtn").addEventListener("click",shareWa);
  $("previewBtn").addEventListener("click",previewNow);
  $("backBtn").addEventListener("click",function(){showScreen("editor");});
+ var sa=$("song");
+ if(sa)sa.addEventListener("ended",function(){setMusicLabel(false);});
 }
 
 /* ---------- boot ---------- */
