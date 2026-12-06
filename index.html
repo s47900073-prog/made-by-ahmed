@@ -657,6 +657,7 @@ function openGift(){
 function startSurprise(){
  if(started)return;
  started=true;
+ startSongOnce();
  openGift();
  setTimeout(function(){
   showPage("loading");
@@ -714,6 +715,7 @@ function checkPassword(){
   return;
  }
  unlocked=true;
+ startSongOnce();
  err.textContent=T("ko");
  $("lockIcon").textContent="💗";
  box.classList.add("unlock");
@@ -1100,6 +1102,45 @@ function setMusicLabel(on){
  var b=$("musicButton");
  if(b)b.textContent=on?"♫ MUSIC: ON":"♫ PLAY / REPLAY MUSIC";
 }
+var songStarted=false,songTrying=false;
+function startSongOnce(){
+ if(songStarted||songTrying)return;
+ if(!SONG){songStarted=true;return;}
+ var a=$("song");
+ if(!a)return;
+ if(!a.paused){songStarted=true;setMusicLabel(true);return;}
+ if(a.ended){try{a.currentTime=0;}catch(e){}}
+ songTrying=true;
+ var r=null;
+ try{r=a.play();}catch(e){r=null;}
+ if(r&&r.then){
+  r.then(function(){
+   songStarted=true;songTrying=false;setMusicLabel(true);
+  }).catch(function(){
+   songTrying=false;setMusicLabel(false);
+  });
+ }else if(r){
+  songStarted=true;songTrying=false;setMusicLabel(true);
+ }else{
+  songTrying=false;
+ }
+}
+function armSongAutostart(){
+ var fired=false;
+ function go(){
+  if(fired)return;
+  fired=true;
+  document.removeEventListener("pointerdown",go,true);
+  document.removeEventListener("touchstart",go,true);
+  document.removeEventListener("click",go,true);
+  document.removeEventListener("keydown",go,true);
+  startSongOnce();
+ }
+ document.addEventListener("pointerdown",go,true);
+ document.addEventListener("touchstart",go,true);
+ document.addEventListener("click",go,true);
+ document.addEventListener("keydown",go,true);
+}
 function toggleMusic(){
  var a=$("song");
  if(!a||!SONG)return;
@@ -1298,7 +1339,9 @@ function loadDraft(){
 /* ---------- experience ---------- */
 function showExperience(){
  stopRoqaExperience();
+ songStarted=false;songTrying=false;
  applySong();
+ armSongAutostart();
  started=false;typingStarted=false;loadingStarted=false;
  unlocked=!PASS;entered="";reasonIndex=0;
  showScreen(null);
